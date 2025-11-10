@@ -1,0 +1,23 @@
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Second Name</th>
+            <th>Email</th>
+            <th>Sales Volume</th>
+            <th>Met Quota</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr [ngClass]="{'highlight': salesperson.saleVolume >= 60000}" *ngFor = "let salesperson of SalesPersonsList">
+            <td>{{salesperson.firstName}}</td>
+            <td>{{salesperson.secondName}}</td>
+            <td>{{salesperson.email}}</td>
+            <td>{{salesperson.saleVolume | currency: 'USD'}}</td>
+            <td>
+                <div *ngIf = "salesperson.saleVolume >= 60000; else myElseBlock">Yes</div>
+                <ng-template #myElseBlock>No</ng-template>
+            </td>
+        </tr>
+    </tbody>
+</table>
